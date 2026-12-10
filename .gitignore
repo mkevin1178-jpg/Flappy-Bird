@@ -1,0 +1,55 @@
+
+# Unity Generated Folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Memory Captures
+[Mm]emoryCaptures/
+
+# Asset Store Tools
+[Aa]ssets/AssetStoreTools*
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# MonoDevelop
+*.pidb.meta
+*.pdb.meta
+
+# Build Outputs
+*.apk
+*.aab
+*.unitypackage
+
+# Crash Reports
+sysinfo.txt
+crashlytics-build.properties
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
