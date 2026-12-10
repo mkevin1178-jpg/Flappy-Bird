@@ -1,23 +1,46 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class control : MonoBehaviour {
+public class control : MonoBehaviour
+{
     public float berat, tinggiLoncat;
     public GameObject bird;
 
-    // Use this for initialization
-    void Start () {
+    private Rigidbody2D birdRb;
 
+    void Start()
+    {
+        if (bird != null)
+        {
+            birdRb = bird.GetComponent<Rigidbody2D>();
+        }
     }
 
-    void OnMouseDown(){
-        bird.GetComponent<Rigidbody2D>().gravityScale = berat;
-        bird.GetComponent<Rigidbody2D>().linearVelocity = new Vector2 (bird.GetComponent<Rigidbody2D>().linearVelocity.x, tinggiLoncat);
-    }
+    void OnMouseDown()
+    {
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameState.Playing)
+        {
+            return;
+        }
 
-    // Update is called once per frame
-    void Update () {
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
 
+        if (birdRb == null && bird != null)
+        {
+            birdRb = bird.GetComponent<Rigidbody2D>();
+        }
+
+        if (birdRb == null) return;
+
+        birdRb.gravityScale = berat;
+        birdRb.linearVelocity = new Vector2(birdRb.linearVelocity.x, tinggiLoncat);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.PlayFlapSfx();
+        }
     }
 }
